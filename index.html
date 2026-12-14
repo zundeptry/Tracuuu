@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
 <title>Tra Cứu Nhanh Đáp Án Y55 · 597 Câu Hỏi (Phần A &amp; B)</title>
 <style>
 :root{
@@ -24,11 +27,17 @@ button{cursor:pointer;background:none;border:0}
 
 .search-box{position:relative;display:flex;align-items:center;margin-bottom:9px}
 .search-ic{position:absolute;left:13px;font-size:1rem;pointer-events:none;opacity:.6}
-#q-search{width:100%;padding:11px 40px 11px 38px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font-size:16px;outline:none;transition:.15s;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+#q-search{width:100%;padding:11px 144px 11px 38px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font-size:16px;outline:none;transition:.15s;box-shadow:0 2px 6px rgba(15,23,42,.04)}
 #q-search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
-#q-clear{position:absolute;right:8px;width:30px;height:30px;border-radius:8px;display:none;place-items:center;color:var(--mut);font-weight:700}
+.s-nav{position:absolute;right:6px;display:flex;align-items:center;gap:2px}
+#q-pos{font-size:.75rem;font-weight:700;color:var(--mut);padding:0 4px;white-space:nowrap;display:none}
+#q-pos.show{display:inline-block}
+.s-btn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#334155;font-weight:800;font-size:.82rem;transition:.1s}
+.s-btn:hover,.s-btn:active{background:#e2e8f0;color:var(--acc)}
+.s-btn:disabled{opacity:.3;pointer-events:none}
+#q-clear{display:none;color:var(--mut)}
 #q-clear.show{display:grid}
-#q-clear:hover{background:#f1f5f9;color:var(--ink)}
+.card.active{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.22)}
 
 .filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pill{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:700;color:#334155;transition:.12s;white-space:nowrap}
@@ -67,13 +76,35 @@ button{cursor:pointer;background:none;border:0}
 
 mark{background:#fef08a;color:#111827;padding:0 2px;border-radius:3px}
 .empty{text-align:center;padding:48px 20px;color:var(--mut);background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
-#to-top{position:fixed;right:18px;bottom:20px;z-index:30;width:44px;height:44px;border-radius:50%;background:#1e293b;color:#fff;font-size:1.1rem;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.28);display:none;place-items:center}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+.card{content-visibility:auto;contain-intrinsic-size:160px;transition:border-color .12s}
+.compact .c-opts{display:none}
+.compact .card.exp-open .c-opts{display:grid;margin-top:6px}
+.compact .card{padding:10px 12px}
+.compact .c-q{font-size:.94rem;margin-bottom:6px}
+.compact .c-ans-bar{padding:6px 10px;margin-bottom:0;font-size:.88rem}
+.compact .c-tog{margin-top:5px}
+.load-more{text-align:center;padding:12px;margin:4px 0 12px}
+.load-more button{padding:9px 20px;border-radius:99px;background:#fff;border:1.5px solid var(--acc);color:var(--acc);font-weight:700;font-size:.86rem}
+.fab-col{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:8px}
+.fab{width:44px;height:44px;border-radius:50%;background:#1e293b;color:#fff;font-size:1.05rem;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.28);display:grid;place-items:center}
+.fab.q{background:var(--acc)}
+#to-top{display:none}
 #to-top.show{display:grid}
 @media(max-width:640px){
+  .top{padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+  .head-row{margin-bottom:6px}
+  .title{font-size:.98rem}
+  .title small{display:none}
+  .stat{font-size:.76rem}
+  .search-box{margin-bottom:7px}
+  #q-search{padding:9px 136px 9px 34px;border-radius:10px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;gap:6px}
+  .filters::-webkit-scrollbar{display:none}
+  .pill,.sel{flex-shrink:0;padding:6px 10px;font-size:.78rem;min-height:32px}
+  .sel{max-width:175px}
+  .list{padding:0 10px;gap:8px;margin-top:10px}
   .c-opts{grid-template-columns:1fr}
-  .top{padding:10px 12px 8px}
-  .list{padding:0 12px}
-  .sel{max-width:100%;flex:1}
 }
 </style>
 </head>
@@ -86,8 +117,13 @@ mark{background:#fef08a;color:#111827;padding:0 2px;border-radius:3px}
     </div>
     <div class="search-box">
       <span class="search-ic">🔍</span>
-      <input id="q-search" type="search" autocomplete="off" placeholder="Tìm nhanh theo từ khóa tiếng Anh, tiếng Việt, đáp án hoặc số câu (VD: 222, stomach, Mary)...">
-      <button id="q-clear" title="Xóa tìm kiếm (ESC)">✕</button>
+      <input id="q-search" type="search" autocomplete="off" placeholder="Tìm nhanh tiếng Anh, tiếng Việt hoặc số câu...">
+      <div class="s-nav">
+        <span id="q-pos">1/597</span>
+        <button class="s-btn" id="q-prev" title="Câu trước (↑ / Shift+Enter)">▲</button>
+        <button class="s-btn" id="q-next" title="Câu tiếp (↓ / Enter)">▼</button>
+        <button class="s-btn" id="q-clear" title="Xóa tìm kiếm (ESC)">✕</button>
+      </div>
     </div>
     <div class="filters">
       <button class="pill on" data-part="ALL">Tất cả (597)</button>
@@ -104,14 +140,15 @@ mark{background:#fef08a;color:#111827;padding:0 2px;border-radius:3px}
         <option value="6">🎯 Trùng ≥ 6 từ</option>
       </select>
       <button class="pill dup" id="f-dup" title="Lọc các câu hỏi có từ trùng nhau trong bộ đề">🔁 Lọc câu trùng</button>
-      <button class="pill" id="f-exp">📖 Hiện giải thích</button>
+      <button class="pill" id="f-compact" title="Ẩn 3 đáp án sai để xem thật gọn trên điện thoại">⚡ Gọn</button>
+      <button class="pill" id="f-exp">📖 Giải thích</button>
       <button class="pill warn" id="f-warn">⚠ Cần lưu ý</button>
     </div>
   </div>
 </div>
 
 <div class="list" id="q-list"></div>
-<button id="to-top" title="Lên đầu trang">↑</button>
+<div class="fab-col"><button class="fab q" id="fab-search" title="Tìm câu tiếp theo">🔍</button><button class="fab" id="to-top" title="Lên đầu trang">↑</button></div>
 
 <script>
 (function(){
@@ -134,7 +171,9 @@ DB.qs.forEach(q => {
   if(q._ws.size < 2) q._ws = new Set(q._w);
 });
 
-let curPart = 'ALL', curTopic = '', onlyWarn = false, onlyDup = false, minMatch = 0, showExp = false, query = '';
+let curPart = 'ALL', curTopic = '', onlyWarn = false, onlyDup = false, minMatch = 0, showExp = false, compactMode = window.innerWidth <= 640, query = '';
+let curList = [], renderedCnt = 0, curIdx = -1;
+const PAGE_SZ = 45;
 
 function fillTopics(){
   const sel = $('#f-topic');
@@ -213,42 +252,92 @@ function render(){
     scored.sort((a,b) => b.hits - a.hits || a.q.id - b.q.id);
   }
 
-  $('#stat-txt').textContent = `Đang hiện ${scored.length} / ${DB.qs.length} câu` + (onlyDup ? ` · Trùng ≥ ${minMatch||3} từ` : (terms.length && minMatch>0 ? ` · Khớp ≥ ${minMatch} từ` : ''));
+  $('#stat-txt').textContent = `${scored.length} / ${DB.qs.length} câu` + (onlyDup ? ` · Trùng ≥ ${minMatch||3} từ` : (terms.length && minMatch>0 ? ` · Khớp ≥ ${minMatch} từ` : ''));
   const box = $('#q-list');
   box.classList.toggle('show-exp', showExp);
+  box.classList.toggle('compact', compactMode);
 
   if(!scored.length){
+    curList = []; renderedCnt = 0; curIdx = -1; updateNavUI();
     box.innerHTML = '<div class="empty"><b>Không tìm thấy câu hỏi phù hợp</b><br><span style="font-size:.86rem">Thử giảm số từ trùng ở ô <b>🎯 Trùng ≥ ... từ</b> hoặc bấm ✕ để xóa bộ lọc.</span></div>';
     return;
   }
 
-  box.innerHTML = scored.map(({q, hits, hiTerms, dup}) => {
-    const ansTxt = q.o[q.a] || '';
-    const notesHtml = (q.n && q.n.length) ? `<ul class="c-notes">${q.n.map((nt,i)=>`<li><b>${LET[i]}:</b> ${esc(nt)}</li>`).join('')}</ul>` : '';
-    const matchBadge = terms.length ? `<span class="c-match">🎯 Trùng ${hits}/${terms.length} từ</span>` : '';
-    const dupBadge = dup ? `<span class="c-dup">🔁 Trùng ${dup.cnt} từ · Câu ${dup.ids.map(x=>'#'+x).join(', ')}</span>` : '';
-    return `<div class="card">
-      <div class="c-meta">
-        <span class="c-id">Câu ${q.id}</span>
-        <span class="c-part ${q.part==='B'?'b':''}">Phần ${q.part}</span>
-        <span class="c-topic">${esc(q.tl)}</span>
-        ${matchBadge}
-        ${dupBadge}
-        ${q.w?'<span class="c-warn">⚠ Cần lưu ý</span>':''}
-      </div>
-      <div class="c-q">${hi(q.q, hiTerms)}</div>
-      <div class="c-ans-bar">✓ Đáp án đúng (${LET[q.a]}): ${hi(ansTxt, hiTerms)}</div>
-      <div class="c-opts">
-        ${q.o.map((opt,i)=>`<div class="c-opt ${i===q.a?'ok':''}"><b>${LET[i]}.</b><span>${hi(opt, hiTerms)}</span></div>`).join('')}
-      </div>
-      <button class="c-tog" data-tog>▾ Xem dịch &amp; giải thích</button>
-      <div class="c-detail">
-        ${q.vi?`<div class="c-vi"><b>Dịch:</b> ${hi(q.vi, hiTerms)}</div>`:''}
-        ${q.e?`<div class="c-e"><b>Giải thích:</b> ${hi(q.e, hiTerms)}</div>`:''}
-        ${notesHtml}
-      </div>
-    </div>`;
-  }).join('');
+  curList = scored.map(item => ({...item, tLen: terms.length}));
+  renderedCnt = 0;
+  curIdx = 0;
+  box.innerHTML = '';
+  appendMore();
+  updateNavUI();
+  highlightIdx(0, false);
+}
+
+function updateNavUI(){
+  const posEl = $('#q-pos'), pBtn = $('#q-prev'), nBtn = $('#q-next');
+  const total = curList.length;
+  const has = total > 0;
+  posEl.classList.toggle('show', has);
+  posEl.textContent = has ? `${Math.max(1, curIdx + 1)}/${total}` : '0/0';
+  pBtn.disabled = !has;
+  nBtn.disabled = !has;
+}
+
+function highlightIdx(idx, doScroll){
+  if(!curList.length) return;
+  curIdx = (idx + curList.length) % curList.length;
+  while(renderedCnt <= curIdx) appendMore();
+  const prev = $('#q-list .card.active');
+  if(prev) prev.classList.remove('active');
+  const cards = document.querySelectorAll('#q-list .card');
+  const el = cards[curIdx];
+  if(el){
+    el.classList.add('active');
+    if(doScroll) el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  updateNavUI();
+}
+
+function cardHtml({q, hits, hiTerms, dup, tLen}){
+  const ansTxt = q.o[q.a] || '';
+  const notesHtml = (q.n && q.n.length) ? `<ul class="c-notes">${q.n.map((nt,i)=>`<li><b>${LET[i]}:</b> ${esc(nt)}</li>`).join('')}</ul>` : '';
+  const matchBadge = tLen ? `<span class="c-match">🎯 Trùng ${hits}/${tLen} từ</span>` : '';
+  const dupBadge = dup ? `<span class="c-dup">🔁 Trùng ${dup.cnt} từ · Câu ${dup.ids.map(x=>'#'+x).join(', ')}</span>` : '';
+  return `<div class="card">
+    <div class="c-meta">
+      <span class="c-id">Câu ${q.id}</span>
+      <span class="c-part ${q.part==='B'?'b':''}">Phần ${q.part}</span>
+      <span class="c-topic">${esc(q.tl)}</span>
+      ${matchBadge}
+      ${dupBadge}
+      ${q.w?'<span class="c-warn">⚠ Cần lưu ý</span>':''}
+    </div>
+    <div class="c-q">${hi(q.q, hiTerms)}</div>
+    <div class="c-ans-bar">✓ Đáp án (${LET[q.a]}): ${hi(ansTxt, hiTerms)}</div>
+    <div class="c-opts">
+      ${q.o.map((opt,i)=>`<div class="c-opt ${i===q.a?'ok':''}"><b>${LET[i]}.</b><span>${hi(opt, hiTerms)}</span></div>`).join('')}
+    </div>
+    <button class="c-tog" data-tog>▾ Xem thêm đáp án &amp; giải thích</button>
+    <div class="c-detail">
+      ${q.vi?`<div class="c-vi"><b>Dịch:</b> ${hi(q.vi, hiTerms)}</div>`:''}
+      ${q.e?`<div class="c-e"><b>Giải thích:</b> ${hi(q.e, hiTerms)}</div>`:''}
+      ${notesHtml}
+    </div>
+  </div>`;
+}
+
+function appendMore(){
+  const box = $('#q-list');
+  const oldMore = $('#more-wrap'); if(oldMore) oldMore.remove();
+  if(renderedCnt >= curList.length) return;
+  const end = Math.min(curList.length, renderedCnt + PAGE_SZ);
+  let chunk = '';
+  for(let i = renderedCnt; i < end; i++) chunk += cardHtml(curList[i]);
+  renderedCnt = end;
+  box.insertAdjacentHTML('beforeend', chunk);
+  if(renderedCnt < curList.length){
+    box.insertAdjacentHTML('beforeend', `<div class="load-more" id="more-wrap"><button id="btn-more">Xem thêm (${curList.length - renderedCnt} câu còn lại)</button></div>`);
+    const bm = $('#btn-more'); if(bm) bm.onclick = appendMore;
+  }
 }
 
 const inp = $('#q-search'), clr = $('#q-clear');
@@ -260,6 +349,15 @@ inp.addEventListener('input', () => {
   deb = setTimeout(render, 60);
 });
 clr.onclick = () => { inp.value=''; query=''; clr.classList.remove('show'); render(); inp.focus(); };
+$('#q-prev').onclick = () => highlightIdx(curIdx - 1, true);
+$('#q-next').onclick = () => highlightIdx(curIdx + 1, true);
+inp.addEventListener('keydown', e => {
+  if(e.key === 'ArrowDown' || (e.key === 'Enter' && !e.shiftKey)){
+    e.preventDefault(); highlightIdx(curIdx + 1, true);
+  }else if(e.key === 'ArrowUp' || (e.key === 'Enter' && e.shiftKey)){
+    e.preventDefault(); highlightIdx(curIdx - 1, true);
+  }
+});
 
 document.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
   curPart = b.dataset.part;
@@ -286,8 +384,26 @@ $('#q-list').addEventListener('click', e => {
   btn.textContent = open ? '▴ Ẩn giải thích' : '▾ Xem dịch & giải thích';
 });
 
+const cmpBtn = $('#f-compact');
+cmpBtn.classList.toggle('on', compactMode);
+cmpBtn.onclick = () => {
+  compactMode = !compactMode;
+  cmpBtn.classList.toggle('on', compactMode);
+  $('#q-list').classList.toggle('compact', compactMode);
+};
+
+$('#fab-search').onclick = () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(()=>{ inp.focus(); inp.select(); }, 180);
+};
+
 const topBtn = $('#to-top');
-window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 400), {passive:true});
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('show', window.scrollY > 360);
+  if(renderedCnt < curList.length && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 500){
+    appendMore();
+  }
+}, {passive:true});
 topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
 document.addEventListener('keydown', e => {
